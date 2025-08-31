@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let num = 20;
+        console.log(num);
+        if (num >=18){
+            console.log("You are an adult");
+        }
+        else{
+            console.log("You are not an adult");
+        }
+        for(let i = 0; i < 5; i++){
+            console.log(i);
+        }
+        console.log("Loop finished");
+
+        const day = 5;
+        switch(day){
+            case 1:
+                console.log("Monday");
+                break;
+            case 2:
+                console.log("Tuesday");
+                break;
+            case 3:
+                console.log("Wednesday");
+                break;
+            case 4:
+                console.log("Thursday");
+                break;
+            case 5:
+                console.log("Friday");
+                break;
+            default:
+                console.log("Invalid day");
+        }
+
+        let guess = 4;
+        do {
+            var n = prompt("Enter the number");
+            if(n<guess){
+                alert("Higher");
+            }
+            else if(n>guess) {
+                alert("Lower");
+            }
+        } while (n != guess);
+
+        alert("Number found");
+    </script>
+</body>
+</html>

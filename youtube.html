@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Dark Clone</title>
+    <style>
+        * {         
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: whitesmoke;
+            color: black;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background-color: white;
+            padding: 10px 20px; 
+        }
+        .search-bar {
+            position: absolute;
+            left: 50%;  
+            display: flex;
+            align-items: center;
+            height: 70px;
+            width: 500px;
+            border-radius: 30px;
+        }
+        .logo img {
+            height: 30px;
+            margin-right: 10px;
+            align-items: left;
+        }
+        .logo {
+            display: flex;
+            align-items: left;
+            font-size: 20px;
+            font-weight: bold;
+            color: black;;
+        
+        }  
+        .container {
+            display: flex;
+            margin-top: 60px;
+        }
+
+        aside.sidebar {
+            width: 200px;
+            background-color: rgb(240, 232, 232);
+            height: 100vh;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            padding: 20px 10px;
+        }
+
+        aside.sidebar nav ul {
+            list-style: none;
+        }
+
+        aside.sidebar nav ul li {
+            padding: 10px;
+            color: black;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        aside.sidebar nav ul li:hover {
+            background-color: black;
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="https://www.freeiconspng.com/uploads/hd-youtube-logo-png-transparent-background-20.png"
+                alt="YouTube Logo">
+            YouTube
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search">
+            <button></button>
+        </div>
+        
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li>Home</li>
+                    <li>Trending</li>
+                    <li>Subscriptions</li>
+                    <li>Library</li>
+                    <li>History</li>
+                </ul>
+            </nav>
+        </aside>
+
+        
+    </div>
+</body>
+
+</html>

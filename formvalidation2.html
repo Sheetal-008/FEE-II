@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;;
+        }
+        form{
+            padding: 20px;
+            border: 1px solid;
+        }
+        input{
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <form action="submit">
+        <label for="e-mail">E-mail:</label>
+        <input type="email" id="e-mail" name="e-mail" required>
+        <br>
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" min="1" max="120" required>
+        <br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" required minlength="8" name="password" required>
+        <br>
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>

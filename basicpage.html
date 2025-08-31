@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html{
+
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: rgb(231, 216, 216);
+        }
+        header, footer {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+            background-color: #491515;
+            color: rgb(231, 216, 216);
+        }
+        main {
+            width: 80%;
+            max-width: 600px;
+            background-color: rgb(231, 216, 216);
+            padding: 20px;
+            text-align: center;
+            height: 100vh;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+        }
+        nav ul{
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        nav ul li {
+            list-style: none;
+        }
+        nav ul li a {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1> WELCOME </h1>
+         <nav>
+        <ul>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="form.html">Form Page</a></li>
+            <li><a href="form.html">blog Page</a></li>
+            <li><a href="form.html">contact Page</a></li>
+        </ul>
+    </nav>
+    </header>
+    <main>
+        <h2>Basic Page Layout</h2>
+        <p> <center> <b>This is the main content area.</b> </center></p>
+    </main>
+    <footer>
+        <p>Thank you for visiting our page!</p>
+    </footer>
+</body>
+</html>

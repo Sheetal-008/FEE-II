@@ -1,0 +1,13 @@
+# CSS Display Properties :
+(1) block
+(2) inline
+(3) inline block
+(4) flex
+
+# Position properties :
+(1) Static  
+(2) Sticky : us container ke andar rhega jb tk scroll karege aur jaisi hi khtm hua vo khud upar chla jayega.
+(3) Absolute 
+(4) Relative 
+(5) Fixed : Fixed rhe, even if we scroll.
+
