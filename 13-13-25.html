@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Level 1: Fetching Simple Data</title>
+  <style>
+    body { font-family: system-ui, Arial; padding: 20px; max-width: 800px; }
+    button { margin: 6px 0; padding: 8px 12px; }
+    .out { margin-top: 12px; padding: 10px; border-radius: 6px; background: #f5f5f5; }
+    .error { color: #a00; }
+    .loading { opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <h1>Level 1: Fetching Simple Data</h1>
+
+  <button id="btnQ1">Question 1 — Fetch Welcome Message</button><br/>
+  <button id="btnQ2">Question 2 — Display User's Name</button><br/>
+  <button id="btnQ3">Question 3 — Show User's Email</button><br/>
+  <button id="btnQ4">Question 4 — Get Product Name</button><br/>
+  <button id="btnQ5">Question 5 — Check Stock Status</button>
+
+  <div id="output" class="out" aria-live="polite"></div>
+
+  <script>
+    const DATA_URL = 'data.json'; // path to the JSON file////''
+    let cachedData = null;        // cache to avoid repeated network calls
+
+    // Generic fetch helper with caching and basic errors
+    async function fetchData() {
+      if (cachedData) return cachedData;
+      const out = document.getElementById('output');
+      try {
+        out.classList.add('loading');
+        out.textContent = 'Loading data...';
+        const response = await fetch(DATA_URL, {cache: 'no-store'}); // use no-store while developing
+        if (!response.ok) {
+          throw new Error(`Network response was not ok (${response.status})`);
+        }
+        const json = await response.json();
+        cachedData = json;
+        return json;
+      } finally {
+        out.classList.remove('loading');
+      }
+    }
+
+    // Utilities to update output safely (avoid innerHTML unless you must)
+    function showMessage(msg, isError = false) {
+      const out = document.getElementById('output');
+      out.textContent = msg;
+      out.classList.toggle('error', !!isError);
+    }
+
+    // Button handlers
+    document.getElementById('btnQ1').addEventListener('click', async () => {
+      try {
+        const data = await fetchData();
+        // Task 1: fetch welcomeMessage and display it
+        if (data && typeof data.welcomeMessage === 'string') {
+          showMessage(data.welcomeMessage);
+        } else {
+          showMessage('Welcome message not found in JSON.', true);
+        }
+      } catch (err) {
+        showMessage('Error fetching welcome message: ' + err.message, true);
+      }
+    });
+
+    document.getElementById('btnQ2').addEventListener('click', async () => {
+      try {
+        const data = await fetchData();
+        // Task 2: display user's name (data.user.name)
+        if (data && data.user && typeof data.user.name === 'string') {
+          showMessage(`User's name: ${data.user.name}`);
+        } else {
+          showMessage("User's name not found.", true);
+        }
+      } catch (err) {
+        showMessage("Error fetching user's name: " + err.message, true);
+      }
+    });
+
+    document.getElementById('btnQ3').addEventListener('click', async () => {
+      try {
+        const data = await fetchData();
+        // Task 3: show user's email
+        if (data && data.user && typeof data.user.email === 'string') {
+          showMessage(`User's email: ${data.user.email}`);
+        } else {
+          showMessage("User's email not found.", true);
+        }
+      } catch (err) {
+        showMessage("Error fetching user's email: " + err.message, true);
+      }
+    });
+
+    document.getElementById('btnQ4').addEventListener('click', async () => {
+      try {
+        const data = await fetchData();
+        // Task 4: get product name from product object
+        if (data && data.product && typeof data.product.name === 'string') {
+          showMessage(`Product name: ${data.product.name}`);
+        } else {
+          showMessage("Product name not found.", true);
+        }
+      } catch (err) {
+        showMessage("Error fetching product name: " + err.message, true);
+      }
+    });
+
+    document.getElementById('btnQ5').addEventListener('click', async () => {
+      try {
+        const data = await fetchData();
+        // Task 5: check product.inStock boolean
+        if (data && data.product && typeof data.product.inStock === 'boolean') {
+          const msg = data.product.inStock ? 'Product is in stock' : 'Product is out of stock';
+          showMessage(msg);
+        } else {
+          showMessage("Product stock status not found.", true);
+        }
+      } catch (err) {
+        showMessage("Error checking stock status: " + err.message, true);
+      }
+    });
+  </script>
+</body>
+</html>

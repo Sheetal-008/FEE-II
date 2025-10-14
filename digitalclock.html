@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Clock (HTML + JS)</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --accent:#7dd3fc;
+      --muted:#9ca3af;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#071021 0%, #071633 100%);font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;color: #e6eef8}
+    .clock{
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:16px;padding:28px;width:360px;max-width:92vw;box-shadow:0 10px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);
+      display:grid;grid-template-columns:1fr;gap:12px;align-items:center;text-align:center
+    }
+    .time{
+      font-size:56px;font-weight:700;letter-spacing:1px
+    }
+    .seconds{font-size:18px;opacity:0.8;margin-left:8px;font-weight:600}
+    .ampm{font-size:18px;opacity:0.8;margin-left:10px}
+    .date{color:var(--muted);font-size:15px}
+    .controls{display:flex;gap:8px;justify-content:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer;font-weight:600}
+    .btn.active{border-color:var(--accent);color:var(--accent);box-shadow:0 4px 16px rgba(125,211,252,0.07)}
+    .small{font-size:13px;color:var(--muted)}
+    @media (max-width:420px){.time{font-size:44px}}
+  </style> 
+</head>
+<body>
+  <main class="clock" role="application" aria-label="Digital clock">
+    <div>
+      <div style="display:flex;justify-content:center;align-items:baseline;gap:6px;flex-wrap:wrap">
+        <div id="time" class="time">00:00</div>
+        <div id="seconds" class="seconds">00</div>
+        <div id="ampm" class="ampm">AM</div>
+      </div>
+      <div id="date" class="date">Friday, January 1, 1970</div>
+    </div>
+
+    <div class="controls" aria-hidden>
+      <button id="toggle12" class="btn active">12-hour</button>
+      <button id="toggle24" class="btn">24-hour</button>
+      <button id="toggleSeconds" class="btn active">Seconds</button>
+    </div>
+    <div class="small">Tip: copy this file and open it in any modern browser.</div>
+  </main>
+
+  <script>
+
+    (function(){
+      const elTime = document.getElementById('time');
+      const elSeconds = document.getElementById('seconds');
+      const elAmPm = document.getElementById('ampm');
+      const elDate = document.getElementById('date');
+
+      const btn12 = document.getElementById('toggle12');
+      const btn24 = document.getElementById('toggle24');
+      const btnSeconds = document.getElementById('toggleSeconds');
+
+      let show24 = false;
+      let showSeconds = true;
+
+      function pad(n){return n < 10 ? '0'+n : ''+n}
+
+      function updateClock(){
+        const now = new Date();
+        let h = now.getHours();
+        const m = now.getMinutes();
+        const s = now.getSeconds();
+
+        let ampm = '';
+        if(!show24){
+          ampm = h >= 12 ? 'PM' : 'AM';
+          h = h % 12 || 12; 
+        }
+
+        elTime.textContent = pad(h) + ':' + pad(m);
+        elSeconds.textContent = showSeconds ? pad(s) : '';
+        elAmPm.textContent = show24 ? '' : ampm;
+
+        const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        elDate.textContent = new Intl.DateTimeFormat(undefined, opts).format(now);
+      }
+
+      const timer = setInterval(updateClock, 250);
+      updateClock();
+
+      function setActiveButton(activeBtn){
+        [btn12, btn24].forEach(b => b.classList.remove('active'));
+        activeBtn.classList.add('active');
+      }
+
+      btn12.addEventListener('click', () => { show24 = false; setActiveButton(btn12); updateClock(); });
+      btn24.addEventListener('click', () => { show24 = true; setActiveButton(btn24); updateClock(); });
+
+      btnSeconds.addEventListener('click', () => {
+        showSeconds = !showSeconds;
+        btnSeconds.classList.toggle('active', showSeconds);
+        document.getElementById('seconds').style.display = showSeconds ? '' : 'none';
+      });
+
+      document.querySelectorAll('.btn').forEach(b => {
+        b.setAttribute('tabindex', '0');
+        b.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter' || e.key === ' ') b.click();
+        });
+      });
+
+      window.addEventListener('unload', () => clearInterval(timer));
+    })();
+  </script>
+</body>
+</html>

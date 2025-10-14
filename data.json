@@ -1,0 +1,11 @@
+{
+  "welcomeMessage": "Hello! Welcome to Level 1 — Fetching Simple Data.",
+  "user": {
+    "name": "Sheetal Sharma",
+    "email": "sheetals9992@gmail.com"
+  },
+  "product": {
+    "name": "Wireless Mouse",
+    "inStock": true
+  }
+}
